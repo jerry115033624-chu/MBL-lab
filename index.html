@@ -1,37 +1,533 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>生醫實驗室求生指南</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBL 生醫實驗室求生指南</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --ink: #1E293B;
+      --cyan: #0EA5E9;
+      --coral: #F43F5E;
+      --yellow: #FBBF24;
+      --card: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    /* Hero 封面區 */
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero h1 {
+      font-size: 2.3rem;
+      margin: 0 0 8px;
+      color: #B91C1C;
+      letter-spacing: 1px;
+    }
+    .hero p.subtitle {
+      margin: 0 0 24px;
+      color: #475569;
+      font-size: 1.05rem;
+    }
+    .cover-wrap {
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 6px 6px 0 var(--ink);
+      margin-bottom: 24px;
+    }
+    .cover-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .btn:hover { transform: translate(-2px, -2px); }
+    .btn-primary { background: var(--cyan); color: #FFFFFF; }
+    .btn-secondary { background: var(--yellow); color: var(--ink); }
+
+    /* 知識庫雙欄卡片 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .card.sop { border-top: 8px solid var(--cyan); }
+    .card.incident { border-top: 8px solid var(--coral); }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card.sop h2 { color: #0369A1; }
+    .card.incident h2 { color: #BE123C; }
+    .doc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .doc-btn {
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+    .doc-btn:hover {
+      border-color: var(--ink);
+      background: var(--bg);
+      transform: translateX(3px);
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    .badge-sop { background: #E0F2FE; color: #0369A1; }
+    .badge-warn { background: #FFE4E6; color: #BE123C; }
+
+    /* 視覺圖庫專區 */
+    .section-title {
+      font-size: 1.55rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .section-desc {
+      margin: 0 0 20px;
+      color: #475569;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .art-card {
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .art-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      border-bottom: 2.5px solid var(--ink);
+    }
+    .art-caption {
+      padding: 16px 18px;
+    }
+    .art-caption h3 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+    }
+    .art-caption p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #475569;
+    }
+
+    /* 彈出閱讀視窗 (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 41, 59, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 26px 28px;
+      box-shadow: 8px 8px 0 var(--ink);
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--coral);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-box h3 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      padding-right: 60px;
+    }
+    .modal-box h4 {
+      margin: 16px 0 6px;
+      color: #0369A1;
+    }
+    .modal-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .pr-box {
+      margin-top: 16px;
+      background: #FEF3C7;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .pr-box strong { color: #B45309; }
+
+    /* 圖片放大檢視 */
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border: 3px solid #FFFFFF;
+      border-radius: 12px;
+      cursor: zoom-out;
+    }
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: #64748B;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
-<body class="bg-gray-100 font-sans text-gray-800">
-    <div class="max-w-4xl mx-auto p-6">
-        <header class="mb-10 text-center">
-            <h1 class="text-4xl font-bold text-red-700 mb-2">🧪 生醫實驗室求生指南</h1>
-            <p class="text-gray-600">學長留下來的保命心法與公關化妝術</p>
-        </header>
+<body>
+  <div class="container">
+    <!-- 首頁封面區 -->
+    <header class="hero">
+      <h1>🧪 生醫實驗室求生指南</h1>
+      <p class="subtitle">學長留下來的保命心法與公關化妝術 ｜ MBL Microfluidic Biochip Lab</p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- SOP 區塊 -->
-            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-500">
-                <h2 class="text-2xl font-bold mb-4 text-blue-700">📋 機台操作 SOP</h2>
-                <ul id="sop-list" class="list-disc pl-5 space-y-2">
-                    <li><a href="sops/pdms-baking.html" class="text-blue-500 hover:underline">PDMS 固化與脫模標準流程</a></li>
-                    <!-- AI 未來會在這裡插入新連結 -->
-                </ul>
-            </div>
+      <div class="cover-wrap">
+        <img
+          src="images/cover.png"
+          data-base="images/cover"
+          onerror="fallbackImg(this)"
+          alt="Lab Survival Guide 網頁封面"
+        />
+      </div>
 
-            <!-- 慘劇報告區塊 -->
-            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-red-500">
-                <h2 class="text-2xl font-bold mb-4 text-red-700">🚨 慘劇公關報告</h2>
-                <ul id="incident-list" class="list-disc pl-5 space-y-2">
-                    <!-- AI 未來會在這裡插入新連結 -->
-                    <li><a href="incidents/e-beam-error.html" class="text-red-500 hover:underline">電子束微影 (E-beam) 參數異常導致圖案崩潰事件</a></li>
-                </ul>
-            </div>
-        </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="presentation.html">📊 進入微流體 &amp; CSR 互動教學簡報</a>
+        <a class="btn btn-secondary" href="https://github.com/jerry115033624-chu/MBL-lab/tree/main/wiki-data" target="_blank" rel="noopener">📂 查看 LLM Wiki 原始資料</a>
+      </div>
+    </header>
+
+    <!-- 知識庫雙欄區 -->
+    <section class="grid-2">
+      <div class="card sop">
+        <h2>📋 機台操作 SOP</h2>
+        <ul class="doc-list">
+          <li>
+            <button class="doc-btn" onclick="openDoc('pdms')">
+              <span>PDMS 固化、脫模與雙層貼合流程</span>
+              <span class="badge badge-sop">製程</span>
+            </button>
+          </li>
+          <li>
+            <button class="doc-btn" onclick="openDoc('cnc')">
+              <span>CNC 微加工製作晶片母模標準作業</span>
+              <span class="badge badge-sop">母模</span>
+            </button>
+          </li>
+          <li>
+            <button class="doc-btn" onclick="openDoc('emv')">
+              <span>EMV 電磁閥系統操作微流體晶片作動</span>
+              <span class="badge badge-sop">作動</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card incident">
+        <h2>🚨 慘劇公關報告</h2>
+        <ul class="doc-list">
+          <li>
+            <button class="doc-btn" onclick="openDoc('ebeam')">
+              <span>電子束微影 (E-beam) 參數異常導致圖案崩潰</span>
+              <span class="badge badge-warn">微影</span>
+            </button>
+          </li>
+          <li>
+            <button class="doc-btn" onclick="openDoc('qpcr')">
+              <span>qPCR 擴增異常與電泳跑膠條帶消失事件</span>
+              <span class="badge badge-warn">分生</span>
+            </button>
+          </li>
+          <li>
+            <button class="doc-btn" onclick="openDoc('pipette')">
+              <span>微量吸管 (Pipette) 故障導致移液體積失真</span>
+              <span class="badge badge-warn">器材</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 統一風格視覺圖庫 -->
+    <section>
+      <h2 class="section-title">🎨 MBL 實驗室視覺防呆海報與學習圖卡</h2>
+      <p class="section-desc">由「MBL 實驗室視覺產生器」統一風格 Agent 產出，點擊圖片可放大檢視。</p>
+      <div class="gallery">
+        <article class="art-card">
+          <img
+            src="images/poster.png"
+            data-base="images/poster"
+            onerror="fallbackImg(this)"
+            onclick="openLightbox(this.src)"
+            alt="PRESS OUT AIR! PDMS 貼合氣泡防呆海報"
+          />
+          <div class="art-caption">
+            <h3>📌 實驗室安全防呆海報（3:4）</h3>
+            <p>提醒 PDMS 液體層與氣體層對位貼合時，務必使用滾輪徹底壓出層間氣泡，避免測試漏液。</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img
+            src="images/card.png"
+            data-base="images/card"
+            onerror="fallbackImg(this)"
+            onclick="openLightbox(this.src)"
+            alt="MICROFLUIDICS 微流體晶片與 OvCa 因子學習圖卡"
+          />
+          <div class="art-caption">
+            <h3>🧬 微流體晶片與 OvCa 因子學習圖卡（1:1）</h3>
+            <p>依實拍雙層微流體晶片結構轉繪，整合 Tx-01、chipFRαSF-1、Carboplatin、Paclitaxel、Gemcitabine、PLD 六項卵巢癌篩選因子。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      MBL-lab Survival Guide ｜ 生成式 AI 專案整合示範
+    </footer>
+  </div>
+
+  <!-- 文件閱讀彈出視窗 -->
+  <div id="docModal" class="modal-backdrop" onclick="if(event.target===this) closeDoc()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeDoc()">關閉 ✕</button>
+      <div id="docContent"></div>
     </div>
+  </div>
+
+  <!-- 圖片放大燈箱 -->
+  <div id="imgModal" class="modal-backdrop" onclick="closeLightbox()">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="放大檢視" />
+  </div>
+
+  <script>
+    // 自動相容 .png / .jpg / .jpeg 副檔名
+    function fallbackImg(img) {
+      const exts = ['.jpg', '.jpeg', '.JPG', '.PNG'];
+      const idx = parseInt(img.dataset.try || '0', 10);
+      if (idx < exts.length) {
+        img.dataset.try = idx + 1;
+        img.src = img.dataset.base + exts[idx];
+      }
+    }
+
+    const docs = {
+      pdms: {
+        title: "📋 PDMS 固化、脫模與雙層貼合標準流程",
+        html: `
+          <h4>1. 配膠與抽真空脫泡</h4>
+          <ul>
+            <li>將 PDMS 主劑與硬化劑依 <strong>10:1</strong> 重量比均勻攪拌 3–5 分鐘，直到整體充滿細密氣泡。</li>
+            <li>置入真空腔體抽氣至氣泡完全破滅、膠體恢復清澈透明。</li>
+          </ul>
+          <h4>2. 烘烤固化與脫模</h4>
+          <ul>
+            <li>緩慢倒入母模避免捲入新氣泡，進烘箱於 65–80°C 烘烤固化後沿邊緣平穩脫模。</li>
+          </ul>
+          <h4>3. 雙層（液體層＋氣體層）對位貼合防呆</h4>
+          <ul>
+            <li>經電漿處理後，先對準晶片四個角落的 <strong>十字對位記號 (+)</strong> 輕輕貼合。</li>
+            <li>由單側向外使用小滾輪或平頭鑷子均勻施壓，將兩層間殘留的微小空氣徹底壓出，避免後續加壓作動時晶片爆開或漏液。</li>
+          </ul>
+        `
+      },
+      cnc: {
+        title: "📋 CNC 微加工製作晶片母模標準作業",
+        html: `
+          <h4>1. 圖檔確認與刀具檢查</h4>
+          <ul>
+            <li>將 SOLIDWORKS 設計之微流體母模匯出並生成加工路徑（G-code），核對微流道寬度、深度與四角對位記號尺寸。</li>
+            <li>安裝對應微徑端銑刀，檢視刀刃是否缺角或磨損，避免加工面過於粗糙影響 PDMS 脫模與氣密性。</li>
+          </ul>
+          <h4>2. 治具夾持與三軸對刀（最關鍵）</h4>
+          <ul>
+            <li>將 PMMA（壓克力）或鋁合金基材確實鎖緊於水平工作台，確認無翹曲。</li>
+            <li>仔細完成 X、Y、Z 三軸歸零對刀；<strong>Z 軸只要偏差 0.1 mm</strong>，就會造成微流道深度失準或直接斷刀。</li>
+          </ul>
+          <h4>3. 加工監控與後處理</h4>
+          <ul>
+            <li>採低進給率與適量冷卻吹氣排除切屑，防止壓克力受熱熔融黏刀。</li>
+            <li>加工完成後以超音波震盪清洗毛邊，並在顯微鏡下確認腔室與流道邊緣無崩角，方可進入 PDMS 翻模流程。</li>
+          </ul>
+        `
+      },
+      emv: {
+        title: "📋 EMV 電磁閥系統操作微流體晶片作動",
+        html: `
+          <h4>1. 氣路接管與氣源檢查</h4>
+          <ul>
+            <li>對照晶片氣體層編號，依序接妥正壓／負壓氣源與對應之 <strong>EMV（電磁閥）</strong> 通道，確認矽膠管插緊且無折管漏氣。</li>
+            <li>開啟氣壓表前先確認調壓閥處於低壓安全位置，嚴禁一開始就通入過高氣壓撐破 PDMS 貼合層。</li>
+          </ul>
+          <h4>2. 空載作動測試</h4>
+          <ul>
+            <li>啟動控制軟體逐一觸發各 EMV 通道，確認電磁閥有清脆切換聲，並於顯微鏡下觀察氣體薄膜閥門（micro-valve）是否確實鼓起與回彈。</li>
+          </ul>
+          <h4>3. 實驗作動與關機收尾</h4>
+          <ul>
+            <li>依實驗需求設定微幫浦蠕動時序與切換頻率，監控液體推進是否穩定、有無氣泡串流。</li>
+            <li>實驗結束後務必遵守「<strong>先關閉氣源並洩壓 → 再關閉 EMV 控制電源</strong>」順序，延長電磁閥壽命。</li>
+          </ul>
+        `
+      },
+      ebeam: {
+        title: "🚨 電子束微影 (E-beam) 參數異常導致圖案崩潰",
+        html: `
+          <h4>💥 慘劇還原</h4>
+          <ul>
+            <li>在密集微結構區段直接套用過高的曝光劑量（Dose），引發嚴重<strong>鄰近效應（Proximity Effect）</strong>。</li>
+            <li>顯影完一上顯微鏡，原本俐落的奈米結構全部過曝糊成一團，整片晶圓直接報銷。</li>
+          </ul>
+          <h4>🛡️ 保命對策</h4>
+          <ul>
+            <li>換新圖案或新光阻厚度前，必跑一組小面積 Dose Matrix 劑量測試，不要直接賭大面積正式曝光。</li>
+          </ul>
+          <div class="pr-box">
+            <strong>💄 學長公關化妝術：</strong>
+            「本次測試成功標定出該光阻在高密度特徵下的過曝極限，已建立劑量邊界作為後續鄰近效應校正的基準。」
+          </div>
+        `
+      },
+      qpcr: {
+        title: "🚨 qPCR 擴增異常與電泳跑膠條帶消失事件",
+        html: `
+          <h4>💥 慘劇還原</h4>
+          <ul>
+            <li>辛苦配完一整盤反應、等了兩小時 qPCR 結果全線平躺（Undetermined）；或是好不容易跑完洋菜膠電泳，照紫外光卻整片黑漆漆，連 DNA Ladder 都憑空消失。</li>
+            <li>事後追查常見元兇：Master Mix 漏加酵素或模板、忘記加核酸染劑，或是最經典的——<strong>電泳槽正負極插反</strong>，讓帶負電的 DNA 全員往反方向游進緩衝液裡。</li>
+          </ul>
+          <h4>🛡️ 保命對策</h4>
+          <ul>
+            <li>配製試劑時採「加完一管就移到試管架另一側」的物理防呆法；電泳通電前口訣默念「<strong>DNA 往紅極（正極）跑</strong>」，並目視確認電極冒出細小氣泡。</li>
+          </ul>
+          <div class="pr-box">
+            <strong>💄 學長公關化妝術：</strong>
+            「本次實驗確認陰性控制組無非特異性擴增與交叉污染，目前正針對反應配方與電泳條件進行偵測靈敏度最佳化。」
+          </div>
+        `
+      },
+      pipette: {
+        title: "🚨 微量吸管 (Pipette) 故障導致移液體積失真",
+        html: `
+          <h4>💥 慘劇還原</h4>
+          <ul>
+            <li>執行 OACD 多藥物組合篩選實驗時，同組重複數據標準差爆表、CSR 趨勢完全對不上。</li>
+            <li>排查兩天才抓到真兇：最常用的 P10／P20 Pipette 內部 <strong>O-ring 老化漏氣</strong>，加上先前曾被誤倒置導致液體倒流腐蝕活塞，刻度轉 10 μL 實際只吸起約 6.5 μL，整盤藥物濃度全線失真。</li>
+          </ul>
+          <h4>🛡️ 保命對策</h4>
+          <ul>
+            <li>吸液後養成目視檢查 Tip 液面高度的直覺；嚴禁把有液體的 Pipette 橫放或倒拿，使用完畢調回最大刻度掛回架上。</li>
+            <li>關鍵實驗前用微量天平測純水重量快速抽檢校正（<strong>1 μL 純水 ≈ 1 mg</strong>）。</li>
+          </ul>
+          <div class="pr-box">
+            <strong>💄 學長公關化妝術：</strong>
+            「在數據品管階段主動攔截到移液儀器的系統性偏差，成功避免異常數據汙染後續 CSR 建模，目前已完成器材汰換與重量法校正。」
+          </div>
+        `
+      }
+    };
+
+    function openDoc(key) {
+      const item = docs[key];
+      document.getElementById('docContent').innerHTML = `<h3>${item.title}</h3>${item.html}`;
+      document.getElementById('docModal').classList.add('open');
+    }
+    function closeDoc() {
+      document.getElementById('docModal').classList.remove('open');
+    }
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('imgModal').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('imgModal').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeDoc(); closeLightbox(); }
+    });
+  </script>
 </body>
 </html>
