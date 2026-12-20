@@ -1,6 +1,69 @@
 <!DOCTYPE html>
 <html lang="zh-TW" class="scroll-smooth">
-<head>
+
+<style>
+    /* 右上角常駐返回首頁懸浮鈕 */
+    .mbl-float-home {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      background: #0EA5E9;
+      color: #FFFFFF !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 2px solid #1E293B;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .mbl-float-home:hover {
+      background: #0284C7;
+      transform: translateY(-2px);
+    }
+
+    /* 第 4 頁底部明顯操作列 */
+    .mbl-end-nav {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+    }
+    .mbl-end-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid #1E293B;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .mbl-end-btn:hover {
+      transform: translateY(-2px);
+    }
+    .mbl-btn-home {
+      background: #0EA5E9;
+      color: #FFFFFF !important;
+    }
+    .mbl-btn-top {
+      background: #FBBF24;
+      color: #1E293B !important;
+    }
+  </style>  
+  
+  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>微流體晶片與 CSR 演算法應用入門指南</title>
@@ -13,6 +76,8 @@
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased">
+  <!-- 右上角隨時返回首頁 -->
+  <a href="index.html" class="mbl-float-home">🏠 返回首頁</a>
 
   <!-- 全螢幕 Scroll-Snap 主容器 -->
   <main class="h-screen w-full overflow-y-scroll snap-y snap-mandatory no-scrollbar">
@@ -119,6 +184,13 @@
         </ul>
       </div>
       <div class="absolute bottom-6 text-slate-500 text-xs">● 已至簡報末頁</div>
+      <!-- 第 4 頁底部明顯導覽按鈕 -->
+    <div class="mbl-end-nav">
+      <a href="index.html" class="mbl-end-btn mbl-btn-home">🏠 返回 MBL 求生指南首頁</a>
+      <button type="button" class="mbl-end-btn mbl-btn-top" onclick="document.querySelector('section').scrollIntoView({ behavior: 'smooth' })">
+        ⬆️ 回到第 1 頁
+      </button>
+    </div>
     </section>
 
   </main>
